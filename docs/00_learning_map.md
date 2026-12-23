@@ -32,7 +32,7 @@
 | 08 专家并行 | `moe/expert_parallel.py` | `tests/test_expert_parallel.py` |
 | 09 接入 | `integration/`, `csrc/cuda/attention_ext.cpp` | `examples/cuda_graph.py` |
 | 10 性能 | `benchmarks/common.py`, 两个 bench 脚本 | 输出 JSON，不含预填性能结论 |
-| 11 测试 | `tests/`, `tools/check_repository.py` | CI workflow |
+| 11 测试 | `tests/`, `tools/check_repository.py` | `ci/github-actions-cpu.yml` CI 模板 |
 | 12 Attention 深度 | `attention/reference.py`, `attention/triton_kernels.py`, `attention/api.py` | `tools/validate_triton_interpreter.py`, Attention 两组测试 |
 | 13 CUDA/PTX/CuTe 深度 | `csrc/cuda/attention_baseline.cu`, `csrc/ptx/mma_microkernel.cu`, `csrc/cute/cute_gemm.cu` | `tests/test_cuda_extension.py`, CuTe 可执行示例 |
 | 14 MoE/EP 深度 | `moe/router.py`, `moe/grouped.py`, `moe/expert_parallel.py` | `tests/test_moe_reference.py`, `tests/test_expert_parallel.py` |
