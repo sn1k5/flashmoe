@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashmoe-lab"
+version = "0.1.0"
+description = "Progressive, documented FlashAttention and MoE kernels for teaching"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = ["torch>=2.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "numpy>=1.24"]
+triton = ["triton>=3.0"]
+cuda = ["triton>=3.0", "ninja>=1.10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "cuda: requires an NVIDIA CUDA device",
+  "distributed: requires torch.distributed",
+  "slow: long-running tests",
+]
+addopts = "-ra"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]  # pytest.importorskip intentionally precedes local imports.
